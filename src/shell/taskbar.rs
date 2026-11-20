@@ -83,7 +83,7 @@ impl<'a> Taskbar<'a> {
         let pal = Palette::current(ui.ctx());
         let state = self.state;
 
-        let panel = egui::Panel::bottom(Id::new("boomer-taskbar"))
+        let panel = egui::Panel::bottom(Id::unique("boomer-taskbar"))
             .exact_size(TASKBAR_H)
             .resizable(false)
             .show_separator_line(false)
@@ -103,7 +103,7 @@ impl<'a> Taskbar<'a> {
 
                 // ---- Start button ----
                 let sb = Rect::from_min_size(pos2(bar.min.x + 2.0, btn_y), vec2(64.0, btn_h));
-                let resp = ui.interact(sb, Id::new("boomer-start-button"), Sense::click());
+                let resp = ui.interact(sb, Id::unique("boomer-start-button"), Sense::click());
                 let held = resp.is_pointer_button_down_on() && resp.hovered();
                 let down = held || state.start_open;
                 if down {
@@ -159,7 +159,7 @@ impl<'a> Taskbar<'a> {
                         let entry = &mut entries[i];
                         let rect = Rect::from_min_size(pos2(tx, btn_y), vec2(bw, btn_h));
                         let resp =
-                            ui.interact(rect, Id::new(("boomer-task-button", i)), Sense::click());
+                            ui.interact(rect, Id::unique(("boomer-task-button", i)), Sense::click());
                         let held = resp.is_pointer_button_down_on() && resp.hovered();
                         let active = entry.state.is_active() && !entry.state.minimized;
                         if active || held {
@@ -221,7 +221,7 @@ fn show_start_menu(
     const SIDE_W: f32 = 22.0;
     let ctx = ui.ctx().clone();
 
-    let area = egui::Area::new(Id::new("boomer-start-menu"))
+    let area = egui::Area::new(Id::unique("boomer-start-menu"))
         .order(Order::Foreground)
         .fixed_pos(pos2(bar.min.x + 2.0, bar.min.y))
         .pivot(Align2::LEFT_BOTTOM)

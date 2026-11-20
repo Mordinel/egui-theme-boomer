@@ -80,7 +80,7 @@ fn normalize_field(fill: Color32, pal: &Palette) -> Color32 {
 }
 
 pub(crate) fn install_plugin(ctx: &Context) {
-    let flag = egui::Id::new("egui-theme-boomer-skin-plugin");
+    let flag = egui::Id::unique("egui-theme-boomer-skin-plugin");
     if !ctx.data(|d| d.get_temp::<bool>(flag).unwrap_or(false)) {
         ctx.add_plugin(BevelSkin);
         ctx.data_mut(|d| d.insert_temp(flag, true));
@@ -661,6 +661,7 @@ mod tests {
         ClippedShape {
             clip_rect: Rect::EVERYTHING,
             shape,
+            transform_after_tessellation: egui::emath::TSTransform::IDENTITY,
         }
     }
 

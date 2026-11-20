@@ -35,7 +35,7 @@ pub struct TabControl<'a> {
 impl<'a> TabControl<'a> {
     pub fn new(id_salt: impl std::hash::Hash + std::fmt::Debug, labels: &'a [&'a str]) -> Self {
         Self {
-            id: Id::new(("boomer-tabs", id_salt)),
+            id: Id::unique(("boomer-tabs", id_salt)),
             labels,
         }
     }

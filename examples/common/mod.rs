@@ -5,6 +5,8 @@
 // Each example compiles this module separately and not all use every item.
 #![allow(dead_code)]
 
+use std::sync::{Arc, Mutex};
+
 use eframe::egui;
 
 /// Apply the scheme from `BOOMER_SCHEME` (silver | night), or follow the
@@ -22,6 +24,8 @@ pub fn theme_from_env(ctx: &egui::Context) {
 pub struct Screenshotter {
     path: Option<String>,
     frames: u32,
+    /// Where the backend leaves the screenshot when it's ready.
+    shot: Arc<Mutex<Option<Arc<egui::ColorImage>>>>,
 }
 
 impl Default for Screenshotter {
@@ -29,6 +33,7 @@ impl Default for Screenshotter {
         Self {
             path: std::env::var("BOOMER_SHOT").ok(),
             frames: 0,
+            shot: Arc::default(),
         }
     }
 }
@@ -44,14 +49,12 @@ impl Screenshotter {
         let Some(path) = &self.path else { return };
         self.frames += 1;
         if self.frames == 15 {
-            ctx.send_viewport_cmd(egui::ViewportCommand::Screenshot(Default::default()));
+            let shot = Arc::clone(&self.shot);
+            ctx.request_screenshot(move |image| {
+                *shot.lock().expect("screenshot slot") = Some(image);
+            });
         }
-        let image = ctx.input(|i| {
-            i.events.iter().find_map(|e| match e {
-                egui::Event::Screenshot { image, .. } => Some(image.clone()),
-                _ => None,
-            })
-        });
+        let image = self.shot.lock().expect("screenshot slot").take();
         if let Some(img) = image {
             let [w, h] = img.size;
             image::RgbaImage::from_raw(w as u32, h as u32, img.as_raw().to_vec())

@@ -62,7 +62,7 @@ impl<'a> Desktop<'a> {
 
                 // Background click clears the selection (icons interact on
                 // top of this and win the hit test).
-                let bg = ui.interact(rect, Id::new("boomer-desktop-bg"), Sense::click());
+                let bg = ui.interact(rect, Id::unique("boomer-desktop-bg"), Sense::click());
                 if bg.clicked() {
                     self.state.selected = None;
                 }
@@ -72,7 +72,7 @@ impl<'a> Desktop<'a> {
                         pos2(rect.min.x + 14.0, rect.min.y + 16.0 + i as f32 * 78.0),
                         vec2(72.0, 56.0),
                     );
-                    let resp = ui.interact(cell, Id::new(("boomer-desktop-icon", i)), Sense::click());
+                    let resp = ui.interact(cell, Id::unique(("boomer-desktop-icon", i)), Sense::click());
                     if resp.clicked() {
                         self.state.selected = Some(i);
                     }

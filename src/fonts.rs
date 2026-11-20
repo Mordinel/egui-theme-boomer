@@ -24,7 +24,7 @@ pub fn bold_family() -> FontFamily {
 }
 
 fn bold_flag_id() -> Id {
-    Id::new("egui-theme-boomer-bold-is-real")
+    Id::unique("egui-theme-boomer-bold-is-real")
 }
 
 /// True when a real bold system font was found and registered.

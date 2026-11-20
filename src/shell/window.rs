@@ -101,7 +101,7 @@ impl Window95 {
     pub fn new(title: impl Into<String>) -> Self {
         let title = title.into();
         Self {
-            id: Id::new(("boomer-window95", &title)),
+            id: Id::unique(("boomer-window95", &title)),
             title,
             icon: Icon::MyComputer,
             dialog: false,
@@ -117,7 +117,7 @@ impl Window95 {
 
     /// Explicit id, needed when two windows share a title.
     pub fn id(mut self, id: impl std::hash::Hash + std::fmt::Debug) -> Self {
-        self.id = Id::new(id);
+        self.id = Id::unique(id);
         self
     }
 
