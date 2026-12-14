@@ -11,7 +11,9 @@
 //! keyline reading of the theme; the true two-tone 3D bevels live in
 //! [`crate::bevel`] and the [`crate::shell`] components.
 
-use egui::style::{HandleShape, ScrollAnimation, ScrollStyle, Selection, WidgetVisuals, Widgets};
+use egui::style::{
+    CodeVisuals, HandleShape, ScrollAnimation, ScrollStyle, Selection, WidgetVisuals, Widgets,
+};
 use egui::{
     Color32, CornerRadius, FontFamily, FontId, Margin, Shadow, Stroke, Style, TextStyle, Visuals,
     vec2,
@@ -166,7 +168,17 @@ pub fn visuals(scheme: Scheme) -> Visuals {
     // tone. Text fields keep the true field color via `text_edit_bg_color`.
     v.extreme_bg_color = visuals_extreme_bg(p);
     v.text_edit_bg_color = Some(p.winbg);
-    v.code_bg_color = p.winbg;
+    // Square, 1px past the glyphs on every side, with no outline and the
+    // normal text color. Since egui 0.38 the left and right margins take up
+    // layout space, so code text sits 1px further right than it used to;
+    // a narrower margin would let the glyphs touch the box edges.
+    v.code = CodeVisuals {
+        bg_color: p.winbg,
+        stroke: Stroke::NONE,
+        text_color: None,
+        corner_radius: flat,
+        margin: Margin::same(1),
+    };
 
     v.window_fill = p.face;
     // Sentinel: `egui::Window`s get the Win95 window-frame bevel; menus,
@@ -194,7 +206,8 @@ pub fn visuals(scheme: Scheme) -> Visuals {
     v.text_cursor.stroke = Stroke::new(1.0, p.text);
     v.text_cursor.blink = true;
 
-    v.striped = false;
+    v.grid.striped = false;
+    v.table.striped = false;
     v.slider_trailing_fill = false;
     v.handle_shape = HandleShape::Rect { aspect_ratio: 0.6 };
     v.image_loading_spinners = false;

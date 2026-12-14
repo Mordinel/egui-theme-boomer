@@ -15,12 +15,12 @@ desktop environment simulator.
 
 ## Getting started
 
-Add the crate alongside egui 0.37 in your `Cargo.toml`:
+Add the crate alongside egui 0.38 in your `Cargo.toml`:
 
 ```toml
 [dependencies]
-egui = "0.37"
-eframe = "0.37"   # if you use eframe
+egui = "0.38"
+eframe = "0.38"   # if you use eframe
 egui-theme-boomer = "1.0"
 ```
 

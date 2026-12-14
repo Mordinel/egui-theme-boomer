@@ -56,7 +56,7 @@ impl Screenshotter {
         }
         let image = self.shot.lock().expect("screenshot slot").take();
         if let Some(img) = image {
-            let [w, h] = img.size;
+            let [w, h] = img.resolution();
             image::RgbaImage::from_raw(w as u32, h as u32, img.as_raw().to_vec())
                 .expect("screenshot buffer size mismatch")
                 .save(path)
